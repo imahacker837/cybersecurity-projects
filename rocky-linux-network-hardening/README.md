@@ -1,1 +1,1 @@
-# Rockey Linux Network Hardening — Planned
+# Rocky Linux Network Hardening — Planned
