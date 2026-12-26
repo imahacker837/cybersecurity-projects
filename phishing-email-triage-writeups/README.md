@@ -11,4 +11,6 @@ Sanitized SOC phishing investigations focusing on header authentication analysis
 ## Cases
 | ID | Scenario | Verdict | Key Signals |
 | :--- | :--- | :--- | :--- |
-| [CASE-01](./cases/case-01-credential-harvest.md) | Lookalike SSO login lure | True Positive | DMARC fail, newly registered domain, token capture form |
+| [CASE-01](./cases/case-01-email-spotify-promo.md) | Spotify Premium promo check | False Positive | SPF pass (`em[.]spotify[.]com`), `wl[.]spotify[.]com` tracking URL, SCL `-1` |
+| [CASE-02](cases/case-02-toll-detran-lure.md) | Toll / DETRAN fine lure (`@`-URL confusion) | True Positive | SPF/DKIM/DMARC `none`, malformed sender domain, `run[.]app` lure |
+| [CASE-03](cases/case-03-placeholder.md) | *Pending sample* (e.g., BEC / malicious attachment) | *TBD* | Add one sanitized `.eml` or BTLO/Malware-Traffic-Analysis sample |
