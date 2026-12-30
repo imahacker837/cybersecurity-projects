@@ -21,3 +21,16 @@
 ## Verification (After)
 - `sudo firewall-cmd --list-all` confirms `public (default, active)` on `ens160` with only `services: ssh` allowed.
 - `sudo ss -tulpn` confirms `9090` (Cockpit) and `5353` (mDNS) are no longer listening.
+
+## SSH Hardening (`/etc/ssh/sshd_config.d/99-hardening.conf`)
+
+- **Before (`sudo sshd -T`):** `permitrootlogin yes`, `maxauthtries 6`, `passwordauthentication no`, `pubkeyauthentication yes`
+- **Hardening applied:**
+  - `PermitRootLogin no`
+  - `PasswordAuthentication no`
+  - `KbdInteractiveAuthentication no`
+  - `PubkeyAuthentication yes`
+  - `MaxAuthTries 3`
+  - `X11Forwarding no`
+  - `AllowTcpForwarding no`
+- **Verification:** `sudo sshd -t` passed with no errors, followed by `sudo systemctl reload sshd`.
