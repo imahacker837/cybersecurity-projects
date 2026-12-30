@@ -1,1 +1,18 @@
+// Target table: Syslog (or adapt to SecurityEvent / SigninLogs for identity telemetry)
+// Purpose: Hunt for elevated failed SSH authentication attempts per source IP
+// Status: Simulated / unverified against live workspace (v1)
 
+let timeframe = 1h;
+let failure_threshold = 10;
+Syslog
+| where TimeGenerated >= ago(timeframe)
+| where ProcessName has "sshd"
+| where SyslogMessage has_any ("Failed password", "Invalid user", "Connection closed by authenticating user")
+| parse SyslogMessage with * "from " SrcIp:string " port " SrcPort:int *
+| summarize
+    FailedAttempts = count(),
+    DistinctPorts = dcount(SrcPort),
+    SampleMessages = make_list(SyslogMessage, 3)
+  by SrcIp, Computer, bin(TimeGenerated, 15m)
+| where FailedAttempts >= failure_threshold
+| order by FailedAttempts desc
