@@ -1,4 +1,4 @@
-# Cybersecurity Portfolio Projects
+# Cybersecurity Projects
 
 Hands-on blue team and system hardening portfolio focused on practical triage, sanitized documentation, defanged IOCs, and before/after verification.
 
